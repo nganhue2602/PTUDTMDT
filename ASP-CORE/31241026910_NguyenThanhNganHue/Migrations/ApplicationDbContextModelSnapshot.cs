@@ -220,6 +220,32 @@ namespace _31241026910_NguyenThanhNganHue.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.ChiTietHoaDon", b =>
+                {
+                    b.Property<int>("MaChiTietHoaDon")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaChiTietHoaDon"));
+
+                    b.Property<int>("MaHoaDon")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaMovie")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoLuong")
+                        .HasColumnType("int");
+
+                    b.HasKey("MaChiTietHoaDon");
+
+                    b.HasIndex("MaHoaDon");
+
+                    b.HasIndex("MaMovie");
+
+                    b.ToTable("ChiTietHoaDons");
+                });
+
             modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.Genre", b =>
                 {
                     b.Property<int>("ID")
@@ -236,6 +262,28 @@ namespace _31241026910_NguyenThanhNganHue.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Genres");
+                });
+
+            modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.HoaDon", b =>
+                {
+                    b.Property<int>("MaHoaDon")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaHoaDon"));
+
+                    b.Property<int?>("MaKhachHang")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NgayLap")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("TongTien")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("MaHoaDon");
+
+                    b.ToTable("HoaDons");
                 });
 
             modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.Movie", b =>
@@ -279,6 +327,38 @@ namespace _31241026910_NguyenThanhNganHue.Migrations
                     b.HasIndex("GenreID");
 
                     b.ToTable("Movies");
+                });
+
+            modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.ShippingDetail", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DeliveryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Mobile")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("ShippingDetails");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -332,6 +412,25 @@ namespace _31241026910_NguyenThanhNganHue.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.ChiTietHoaDon", b =>
+                {
+                    b.HasOne("_31241026910_NguyenThanhNganHue.Models.HoaDon", "HoaDonObj")
+                        .WithMany("ChiTietHoaDons")
+                        .HasForeignKey("MaHoaDon")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("_31241026910_NguyenThanhNganHue.Models.Movie", "MovieObj")
+                        .WithMany()
+                        .HasForeignKey("MaMovie")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("HoaDonObj");
+
+                    b.Navigation("MovieObj");
+                });
+
             modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.Movie", b =>
                 {
                     b.HasOne("_31241026910_NguyenThanhNganHue.Models.Genre", "GenreObj")
@@ -344,6 +443,11 @@ namespace _31241026910_NguyenThanhNganHue.Migrations
             modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.Genre", b =>
                 {
                     b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("_31241026910_NguyenThanhNganHue.Models.HoaDon", b =>
+                {
+                    b.Navigation("ChiTietHoaDons");
                 });
 #pragma warning restore 612, 618
         }

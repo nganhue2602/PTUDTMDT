@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "lVyoo7RtUlM=",
+  "dgSpecHash": "+e22VDVzYjM=",
   "success": true,
   "projectFilePath": "D:\\Download\\github\\PTUDTMDT\\ASP-CORE\\31241026910_NguyenThanhNganHue\\31241026910_NguyenThanhNganHue.csproj",
   "expectedPackageFiles": [
@@ -147,7 +147,8 @@
       "filePath": "D:\\Download\\github\\PTUDTMDT\\ASP-CORE\\31241026910_NguyenThanhNganHue\\31241026910_NguyenThanhNganHue.csproj",
       "libraryId": "NuGet.Packaging",
       "targetGraphs": [
-        "net10.0"
+        "net10.0",
+        "net10.0/win-x64"
       ]
     },
     {
@@ -159,7 +160,8 @@
       "filePath": "D:\\Download\\github\\PTUDTMDT\\ASP-CORE\\31241026910_NguyenThanhNganHue\\31241026910_NguyenThanhNganHue.csproj",
       "libraryId": "NuGet.Protocol",
       "targetGraphs": [
-        "net10.0"
+        "net10.0",
+        "net10.0/win-x64"
       ]
     }
   ]

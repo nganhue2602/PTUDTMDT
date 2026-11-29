@@ -1,0 +1,69 @@
+
+@model _31241026910_NguyenThanhNganHue.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<h2>Thông tin thanh toán</h2>
+<p>Vui lòng nhập thông tin nhận hàng.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Checkout" method="post">
+            <div asp-validation-summary="All"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Mobile"></label>
+                <input asp-for="Mobile" class="form-control" />
+                <span asp-validation-for="Mobile"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryDate"></label>
+                <input asp-for="DeliveryDate"
+                       type="date"
+                       class="form-control" />
+                <span asp-validation-for="DeliveryDate"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Xác nhận đặt hàng
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Quay lại giỏ hàng
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
